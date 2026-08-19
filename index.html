@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEAD Self-Assessment | Leadership Style & Effectiveness</title>
+  <meta name="description" content="Interactive Leadership Effectiveness and Adaptability Description (LEAD) assessment based on Hersey-Blanchard Situational Leadership Theory. Discover your dominant leadership style and adaptability score.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <header class="app-header">
+    <div class="header-content">
+      <span class="badge">Executive Assessment Tool</span>
+      <h1>LEAD Self-Assessment</h1>
+      <p>Evaluate your Leadership Style Range, Dominant Behavior, and Situational Adaptability based on Hersey & Blanchard's Leadership Framework.</p>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+    
+    <!-- Intro Screen -->
+    <section id="intro-screen" class="card intro-card">
+      <h2>Welcome to the Leadership Style Assessment</h2>
+      <p style="color: var(--text-muted); margin-top: 0.5rem;">
+        This instrument (LEAD-Self) measures three core dimensions of your leadership behavior:
+        <strong>Style</strong>, <strong>Style Range</strong>, and <strong>Style Adaptability / Effectiveness</strong>.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <span class="icon">🎯</span>
+          <h3>12 Real Scenarios</h3>
+          <p>Read each situational scenario carefully and select the action that best describes how you would react.</p>
+        </div>
+        <div class="feature-box">
+          <span class="icon">📊</span>
+          <h3>2×2 Leadership Matrix</h3>
+          <p>Visualize your behavior across S1 (Telling), S2 (Selling), S3 (Participating), and S4 (Delegating).</p>
+        </div>
+        <div class="feature-box">
+          <span class="icon">⚡</span>
+          <h3>Adaptability Score</h3>
+          <p>Discover your effectiveness rating (-24 to +24) indicating how well you adjust to team readiness.</p>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
+        Start Assessment →
+      </button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="card" style="display: none;">
+      <!-- Progress Bar -->
+      <div class="progress-section">
+        <div class="progress-info">
+          <span id="progress-text">Question 1 of 12</span>
+          <span id="progress-percent">0% Completed</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Scenario -->
+      <div class="scenario-header">
+        <div id="scenario-num" class="scenario-number">Situation 1 of 12</div>
+        <h2 id="scenario-text" class="scenario-text">Loading situation...</h2>
+      </div>
+
+      <!-- Options -->
+      <div id="options-list" class="options-list" role="radiogroup">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Quiz Navigation Controls -->
+      <div class="quiz-controls">
+        <button id="prev-btn" class="btn btn-secondary" disabled>← Previous</button>
+        <button id="next-btn" class="btn btn-primary" disabled>Next Question →</button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="results-screen" class="card" style="display: none;">
+      <div class="results-header">
+        <span class="badge" style="background: var(--primary-light); color: var(--primary); border: none;">Assessment Complete</span>
+        <h2>Your Leadership Assessment Profile</h2>
+        <p style="color: var(--text-muted);">Below is your leadership style range distribution and overall situational adaptability score.</p>
+      </div>
+
+      <div class="results-grid">
+        <!-- Grid Matrix Card -->
+        <div class="result-card-box">
+          <h3>📌 2×2 Leadership Style Matrix</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Shows the distribution of your choices across the 4 primary Situational Leadership styles.
+          </p>
+          <div class="matrix-container">
+            <svg id="matrix-svg" class="matrix-svg" viewBox="0 0 360 360"></svg>
+          </div>
+        </div>
+
+        <!-- Adaptability Score Card -->
+        <div class="result-card-box">
+          <h3>⚡ Style Adaptability Score</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Measures your diagnostic ability to select the optimum leadership response for follower readiness levels.
+          </p>
+          
+          <div class="gauge-container">
+            <div id="adaptability-score" class="adaptability-score-display">0</div>
+            <div id="score-level" class="score-level-badge level-moderate">Moderate Adaptability</div>
+            
+            <div class="gauge-bar">
+              <div id="gauge-fill" class="gauge-fill"></div>
+            </div>
+
+            <p id="score-desc" style="font-size: 0.92rem; color: #475569; margin-top: 1rem; line-height: 1.6;">
+              Calculating your results...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Style Breakdown Section -->
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">Leadership Style Breakdown</h3>
+      <div class="style-summary-grid">
+        <div class="style-stat-card s1">
+          <div class="style-stat-title">S1: Telling / Directing</div>
+          <div id="s1-count" class="style-stat-val">0 / 12</div>
+          <div id="s1-pct" class="style-stat-desc">High Task, Low Relationship</div>
+        </div>
+
+        <div class="style-stat-card s2">
+          <div class="style-stat-title">S2: Selling / Coaching</div>
+          <div id="s2-count" class="style-stat-val">0 / 12</div>
+          <div id="s2-pct" class="style-stat-desc">High Task, High Relationship</div>
+        </div>
+
+        <div class="style-stat-card s3">
+          <div class="style-stat-title">S3: Participating / Supporting</div>
+          <div id="s3-count" class="style-stat-val">0 / 12</div>
+          <div id="s3-pct" class="style-stat-desc">High Relationship, Low Task</div>
+        </div>
+
+        <div class="style-stat-card s4">
+          <div class="style-stat-title">S4: Delegating</div>
+          <div id="s4-count" class="style-stat-val">0 / 12</div>
+          <div id="s4-pct" class="style-stat-desc">Low Relationship, Low Task</div>
+        </div>
+      </div>
+
+      <!-- Theory & Follower Readiness Guidance -->
+      <div class="details-section">
+        <h3>Theoretical Framework & Interpretation</h3>
+
+        <div class="accordion-item">
+          <div class="accordion-header">Follower Readiness Levels (R1 to R4)</div>
+          <div class="accordion-body">
+            <ul>
+              <li><strong>R1 (Low Readiness):</strong> Unable and unwilling or insecure. Needs <strong>S1 (Telling/Directing)</strong>.</li>
+              <li><strong>R2 (Moderate Readiness):</strong> Unable but willing or confident. Needs <strong>S2 (Selling/Coaching)</strong>.</li>
+              <li><strong>R3 (Moderate-High Readiness):</strong> Able but unwilling or apprehensive. Needs <strong>S3 (Participating/Supporting)</strong>.</li>
+              <li><strong>R4 (High Readiness):</strong> Able, willing, and confident. Needs <strong>S4 (Delegating)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">Understanding Your Adaptability Score (-24 to +24)</div>
+          <div class="accordion-body">
+            <p><strong>+13 to +24 (High Adaptability):</strong> Indicates high sensitivity to the maturity/readiness of team members and effective behavior modification.</p>
+            <p style="margin-top:0.5rem;"><strong>0 to +12 (Moderate Adaptability):</strong> Indicates a good general leadership approach, though occasional misalignment may occur in extreme low or high readiness situations.</p>
+            <p style="margin-top:0.5rem;"><strong>-24 to -1 (Low Adaptability):</strong> Suggests reliance on a single habitual style regardless of situational needs. Practicing situational diagnosis is recommended.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions-row">
+        <button id="print-btn" class="btn btn-secondary">🖨️ Print / Export PDF</button>
+        <button id="retake-btn" class="btn btn-primary">🔄 Retake Assessment</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Leadership Style Assessment (LEAD-Self Instrument) &copy; 2026. Built for GitHub Pages.</p>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
