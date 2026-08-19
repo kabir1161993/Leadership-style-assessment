@@ -300,7 +300,7 @@ function renderMatrixGrid(counts) {
     <!-- S2: Top-Right -->
     <rect x="185" y="10" width="165" height="165" fill="#fffbeb" rx="8" />
     <!-- S4: Bottom-Left -->
-    <rect x="10" y="185" width="165" height="165" fill="#ee2f7" rx="8" />
+    <rect x="10" y="185" width="165" height="165" fill="#eef2ff" rx="8" />
     <!-- S1: Bottom-Right -->
     <rect x="185" y="185" width="165" height="165" fill="#fef2f2" rx="8" />
 
